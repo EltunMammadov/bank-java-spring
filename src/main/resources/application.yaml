@@ -1,0 +1,51 @@
+server:
+  port: 4545
+spring:
+  messages:
+    basename: lang/messages
+    encoding: UTF-8
+  profiles:
+    active: test
+  datasource:
+    url: jdbc:postgresql://${DB_HOSTNAME:localhost}:${DB_PORT:5446}/${DB_SCHEMA:postgres}
+    password: ${DB_PASSWORD:mysecretpassword}
+    username: ${DB_USERNAME:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+      show-sql: true
+      open-in-view: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-${PROFILE:test}.yaml
+    enabled: true
+
+  kafka:
+    topics:
+      orders-events: ${ORDER_EVENTS_TOPIC:order-events}
+      payment-events: ${PAYMENT_EVENTS_TOPIC:payment-events}
+    producer:
+      bootstrap-servers: ${KAFKA_HOST_NAME:localhost}:${KAFKA_PORT:9092}
+      properties:
+        acks: ${KAFKA_ACKS:all}
+        retries: ${KAFKA_RETRIES:10}
+        retry.backoff.ms: ${KAFKA_RETRY_BACKOFF:1000}
+        max.block.ms: ${KAFKA_MAX_BLOCK:2000}
+        delivery.timeout.ms: ${KAFKA_DELIVERY_TIMEOUT:3000}
+    consumer:
+      bootstrap-servers: ${KAFKA_HOST_NAME:localhost}:${KAFKA_PORT:9092}
+      group-id: general-consumer-group
+      properties:
+        back.off.period: ${KAFKA_BACK_OFF_PERIOD:3000}
+        max.retry.attempts: ${KAFKA_MAX_RETRY_ATTEMPTS:2}
+
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+security:
+  jwtProperties:
+    secret: ${APP_SECRET_KEY:dGhpcyBpcyBteSBiYW5rIGFwcGxpY2F0aW9uIHNlY3JldCBrZXk=}
+    expiration: 360000000000
+

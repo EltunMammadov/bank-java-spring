@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db.changelog-account.yaml
+  - include:
+      file: db.changelog-bank.yaml
+  - include:
+      file: db.changelog-customer.yaml
+  - include:
+      file: db.changelog-transaction.yaml

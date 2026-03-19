@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: ms19-service
+spec:
+  ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8081
+  selector:
+    app: ms19
+  type:

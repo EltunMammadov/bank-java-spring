@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20250320-02
+      author: eltun
+      changes:
+        - createTable:
+            tableName: bank
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: bank_name
+                  type: VARCHAR(255)
+                  constraints:
+                    unique: true
+                    nullable: false
